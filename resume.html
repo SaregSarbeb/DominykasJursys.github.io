@@ -54,6 +54,7 @@
           <li><a href="resume.html" class="active">Patirtis</a></li>
           <li><a href="services.html">Paslaugos</a></li>
           <li><a href="portfolio.html">Atlikti darbai</a></li>
+          <li><a href="resume.html#skills-progress">Kompetencijos</a></li>
           <li><a href="contact.html">Kontaktai</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
@@ -182,6 +183,96 @@
       </div>
 
     </section><!-- /Resume Section -->
+    <section id="skills-progress" class="skills-progress section">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Kompetencijų pažangos modulis</h2>
+  </div>
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="progress-dashboard">
+      <div class="user-profile-card">
+        <div class="avatar-wrapper">
+          <img id="user-avatar" src="assets/img/lvl1.svg" alt="Vartotojo lygio ikona">
+        </div>
+        <div class="user-level-info">
+          <h3>Lygis <span id="user-level">1</span>: <span id="user-rank">Pradedantysis</span></h3>
+          <p class="xp-counter">Patirties taškai: <strong id="total-xp">0</strong> XP</p>
+          <div class="progress">
+            <div id="xp-progress-bar" class="progress-bar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+          <small id="next-level-hint" class="next-level-text">Iki 2 lygio liko 50 XP</small>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">Iš viso įgūdžių</span>
+          <strong id="stat-total-skills" class="stat-value">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Atlikta įgūdžių</span>
+          <strong id="stat-completed-skills" class="stat-value">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Pažanga</span>
+          <strong id="stat-completion-percent" class="stat-value">0%</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="achievements-section">
+      <h4>Pasiekimai</h4>
+      <div class="achievements-grid">
+        <div id="ach-explorer" class="achievement-card locked">
+          <div class="achievement-info">
+            <h5>Įgūdžių atradėjas</h5>
+            <p>Atlikite bent 1 įgūdį</p>
+          </div>
+          <span class="achievement-status">Neatrakinta</span>
+        </div>
+
+        <div id="ach-master" class="achievement-card locked">
+          <div class="achievement-info">
+            <h5>Įgūdžių meistras</h5>
+            <p>Atlikite bent 4 įgūdžius</p>
+          </div>
+          <span class="achievement-status">Neatrakinta</span>
+        </div>
+
+        <div id="ach-expert" class="achievement-card locked">
+          <div class="achievement-info">
+            <h5>Įgūdžių ekspertas</h5>
+            <p>Pasiekite 4 lygį</p>
+          </div>
+          <span class="achievement-status">Neatrakinta</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="kanban-board">
+      <div class="kanban-column">
+        <div class="kanban-header header-planned">
+          <h4>Planuojama</h4>
+        </div>
+        <div id="col-planuojama" class="kanban-cards"></div>
+      </div>
+
+      <div class="kanban-column">
+        <div class="kanban-header header-learning">
+          <h4>Mokomasi</h4>
+        </div>
+        <div id="col-mokomasi" class="kanban-cards"></div>
+      </div>
+
+      <div class="kanban-column">
+        <div class="kanban-header header-completed">
+          <h4>Atlikta</h4>
+        </div>
+        <div id="col-atlikta" class="kanban-cards"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
   </main>
 
@@ -228,6 +319,7 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/custom.js"></script>
 
 </body>
 

@@ -163,3 +163,180 @@ document.addEventListener("DOMContentLoaded", function () {
     `;
   });
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+  const skillsSection = document.getElementById("skills-progress");
+
+  if (skillsSection) {
+    const STORAGE_KEY = "cv_skills_progress_data";
+
+    const defaultSkillsData = [
+      { id: 1, title: "HTML5 ir Semantika", status: "Atlikta", xp: 30 },
+      { id: 2, title: "CSS3 ir Animacijos", status: "Atlikta", xp: 40 },
+      { id: 3, title: "JavaScript ES6+ pagrindai", status: "Mokomasi", xp: 60 },
+      { id: 4, title: "DOM manipuliavimas", status: "Mokomasi", xp: 50 },
+      { id: 5, title: "Python dirbtiniam intelektui", status: "Planuojama", xp: 80 },
+      { id: 6, title: "React.js komponentai", status: "Planuojama", xp: 70 },
+      { id: 7, title: "Git ir GitHub darbas", status: "Planuojama", xp: 30 }
+    ];
+
+    function loadSkillsFromStorage() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        return JSON.parse(saved);
+      }
+      return defaultSkillsData;
+    }
+
+    function saveSkillsToStorage(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    let skillsData = loadSkillsFromStorage();
+
+    const colPlanuojama = document.getElementById("col-planuojama");
+    const colMokomasi = document.getElementById("col-mokomasi");
+    const colAtlikta = document.getElementById("col-atlikta");
+
+    const userAvatar = document.getElementById("user-avatar");
+    const userLevelEl = document.getElementById("user-level");
+    const userRankEl = document.getElementById("user-rank");
+    const totalXpEl = document.getElementById("total-xp");
+    const xpProgressBar = document.getElementById("xp-progress-bar");
+    const nextLevelHint = document.getElementById("next-level-hint");
+
+    const statTotalEl = document.getElementById("stat-total-skills");
+    const statCompletedEl = document.getElementById("stat-completed-skills");
+    const statPercentEl = document.getElementById("stat-completion-percent");
+
+    const achExplorer = document.getElementById("ach-explorer");
+    const achMaster = document.getElementById("ach-master");
+    const achExpert = document.getElementById("ach-expert");
+
+    function renderSkillCards() {
+      colPlanuojama.innerHTML = "";
+      colMokomasi.innerHTML = "";
+      colAtlikta.innerHTML = "";
+
+      skillsData.forEach(skill => {
+        const card = document.createElement("div");
+        card.className = "skill-card";
+
+        card.innerHTML = `
+          <div class="skill-card-top">
+            <span class="skill-title">${skill.title}</span>
+            <span class="skill-xp">+${skill.xp} XP</span>
+          </div>
+          <select class="skill-status-select" aria-label="Keisti būseną">
+            <option value="Planuojama" ${skill.status === "Planuojama" ? "selected" : ""}>Planuojama</option>
+            <option value="Mokomasi" ${skill.status === "Mokomasi" ? "selected" : ""}>Mokomasi</option>
+            <option value="Atlikta" ${skill.status === "Atlikta" ? "selected" : ""}>Atlikta</option>
+          </select>
+        `;
+
+        const selectEl = card.querySelector(".skill-status-select");
+        selectEl.addEventListener("change", function (e) {
+          skill.status = e.target.value;
+          saveSkillsToStorage(skillsData);
+          updateModule();
+        });
+
+        if (skill.status === "Planuojama") {
+          colPlanuojama.appendChild(card);
+        } else if (skill.status === "Mokomasi") {
+          colMokomasi.appendChild(card);
+        } else if (skill.status === "Atlikta") {
+          colAtlikta.appendChild(card);
+        }
+      });
+    }
+
+    function updateAvatarByLevel(level) {
+      if (level === 1) {
+        userAvatar.src = "assets/img/lvl1.svg";
+      } else if (level === 2) {
+        userAvatar.src = "assets/img/lvl2.svg";
+      } else if (level === 3) {
+        userAvatar.src = "assets/img/lvl3.svg";
+      } else {
+        userAvatar.src = "assets/img/lvl4.svg";
+      }
+    }
+
+    function setAchievementState(cardEl, isUnlocked) {
+      const statusBadge = cardEl.querySelector(".achievement-status");
+      if (isUnlocked) {
+        cardEl.classList.remove("locked");
+        cardEl.classList.add("unlocked");
+        statusBadge.textContent = "Atrakinta";
+      } else {
+        cardEl.classList.remove("unlocked");
+        cardEl.classList.add("locked");
+        statusBadge.textContent = "Neatrakinta";
+      }
+    }
+
+    function updateAchievements(completedCount, level) {
+      setAchievementState(achExplorer, completedCount >= 1);
+      setAchievementState(achMaster, completedCount >= 4);
+      setAchievementState(achExpert, level >= 4);
+    }
+
+    function updateProgressAndStats() {
+      const completedSkills = skillsData.filter(skill => skill.status === "Atlikta");
+      const totalXP = completedSkills.reduce((sum, skill) => sum + skill.xp, 0);
+
+      let level = 1;
+      let rank = "Pradedantysis";
+      let progressPercent = 0;
+      let hintText = "";
+
+      if (totalXP < 50) {
+        level = 1;
+        rank = "Pradedantysis";
+        progressPercent = (totalXP / 50) * 100;
+        hintText = `Iki 2 lygio liko ${50 - totalXP} XP`;
+      } else if (totalXP < 150) {
+        level = 2;
+        rank = "Praktikantas";
+        progressPercent = ((totalXP - 50) / 100) * 100;
+        hintText = `Iki 3 lygio liko ${150 - totalXP} XP`;
+      } else if (totalXP < 300) {
+        level = 3;
+        rank = "Specialistas";
+        progressPercent = ((totalXP - 150) / 150) * 100;
+        hintText = `Iki 4 lygio liko ${300 - totalXP} XP`;
+      } else {
+        level = 4;
+        rank = "Profesionalas";
+        progressPercent = 100;
+        hintText = "Pasiektas maksimalus lygis!";
+      }
+
+      userLevelEl.textContent = level;
+      userRankEl.textContent = rank;
+      totalXpEl.textContent = totalXP;
+      xpProgressBar.style.width = `${progressPercent}%`;
+      xpProgressBar.setAttribute("aria-valuenow", Math.round(progressPercent));
+      nextLevelHint.textContent = hintText;
+
+      const totalCount = skillsData.length;
+      const completedCount = completedSkills.length;
+      const completionRate = Math.round((completedCount / totalCount) * 100);
+
+      statTotalEl.textContent = totalCount;
+      statCompletedEl.textContent = completedCount;
+      statPercentEl.textContent = `${completionRate}%`;
+
+      updateAvatarByLevel(level);
+      updateAchievements(completedCount, level);
+    }
+
+    function updateModule() {
+      renderSkillCards();
+      updateProgressAndStats();
+    }
+
+    updateModule();
+  }
+});

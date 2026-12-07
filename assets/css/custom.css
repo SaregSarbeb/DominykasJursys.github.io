@@ -283,11 +283,6 @@ main table tbody tr:hover {
   transition: background-color 0.2s ease;
 }
 
-/* =========================================
-   1. DVI NAUJOS @keyframes ANIMACIJOS
-   ========================================= */
-
-/* 1a. Animacija su 4 būsenomis (0%, 30%, 60%, 100%) ir 2 savybėmis (transform, box-shadow) */
 @keyframes iconShake {
   0%   { transform: translateY(0) scale(1); box-shadow: none; }
   30%  { transform: translateY(-5px) scale(1.15); box-shadow: 0 4px 10px rgba(79, 209, 197, 0.5); }
@@ -299,7 +294,7 @@ main table tbody tr:hover {
   animation: iconShake 0.6s ease;
 }
 
-/* 1b. Antra animacija – švelnus grįžimo į viršų mygtuko pulsavimas */
+
 @keyframes buttonPulse {
   0%, 100% { transform: scale(1); }
   50%      { transform: scale(1.1); }
@@ -309,10 +304,6 @@ main table tbody tr:hover {
   animation: buttonPulse 2s infinite;
 }
 
-
-/* =========================================
-   2. KROVIMO INDIKATORIUS „PASLAUGŲ“ SKILTYJE
-   ========================================= */
 
 @keyframes spin {
   100% { transform: rotate(360deg); }
@@ -475,4 +466,320 @@ main table tbody tr:hover {
 #resetBtn:hover {
   background-color: #4a5568;
   border-color: #cbd5e0;
+}
+
+#skills-progress {
+  padding-top: 90px;
+  padding-bottom: 90px;
+}
+
+.progress-dashboard {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.user-profile-card,
+.stat-box,
+.kanban-column {
+  background-color: #161d24;
+  border: 1px solid #2d3748;
+  border-radius: 14px;
+  padding: 25px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.user-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  border-left: 5px solid #4fd1c5;
+}
+
+.avatar-wrapper {
+  width: 95px;
+  height: 95px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 3px solid #4fd1c5;
+  background-color: #1e2732;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 6px;
+}
+
+.avatar-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.user-level-info {
+  flex-grow: 1;
+}
+
+.user-level-info h3 {
+  margin-bottom: 6px;
+}
+
+.xp-counter {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.next-level-text {
+  display: block;
+  margin-top: 8px;
+  color: #a0aec0;
+  font-size: 14px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-top: 4px solid #2b6cb0;
+  padding: 15px;
+}
+
+.stat-label {
+  color: #a0aec0;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  color: #4fd1c5;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  align-items: start;
+}
+
+.kanban-column {
+  min-height: 360px;
+  padding: 20px;
+}
+
+.kanban-header {
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #2d3748;
+  text-align: center;
+}
+
+.kanban-header h4 {
+  margin: 0;
+  font-style: normal;
+}
+
+.header-planned {
+  border-bottom-color: #63b3ed;
+}
+
+.header-learning {
+  border-bottom-color: #f6ad55;
+}
+
+.header-completed {
+  border-bottom-color: #4fd1c5;
+}
+
+.kanban-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.skill-card {
+  background-color: #1e2732;
+  border: 1px solid #4a5568;
+  border-left: 4px solid #2b6cb0;
+  border-radius: 10px;
+  padding: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35);
+}
+
+.skill-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.skill-title {
+  color: #f7fafc;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.skill-xp {
+  background-color: #1a365d;
+  color: #63b3ed;
+  border: 1px solid #2b6cb0;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.skill-status-select {
+  width: 100%;
+  background-color: #161d24;
+  color: #e2e8f0;
+  border: 1px solid #4a5568;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.skill-status-select:focus {
+  outline: none;
+  border-color: #4fd1c5;
+}
+
+@media (max-width: 992px) {
+  .progress-dashboard,
+  .kanban-board {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .user-profile-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.achievements-section {
+  background-color: #161d24;
+  border: 1px solid #2d3748;
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 40px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.achievements-section h4 {
+  margin-bottom: 20px;
+  font-style: normal;
+  color: #f7fafc;
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.achievement-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background-color: #1e2732;
+  border: 1px solid #4a5568;
+  border-radius: 10px;
+  padding: 16px;
+  transition: all 0.3s ease;
+}
+
+.achievement-card.locked {
+  opacity: 0.45;
+  filter: grayscale(100%);
+  border-left: 4px solid #718096;
+}
+
+.achievement-card.unlocked {
+  opacity: 1;
+  filter: none;
+  border-color: #4fd1c5;
+  border-left: 4px solid #4fd1c5;
+  box-shadow: 0 4px 15px rgba(79, 209, 197, 0.25);
+}
+
+.achievement-icon {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: #161d24;
+  color: #4fd1c5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  border: 2px solid #2b6cb0;
+}
+
+.achievement-card.unlocked .achievement-icon {
+  background-color: #1a365d;
+  border-color: #4fd1c5;
+  color: #f6ad55;
+}
+
+.achievement-info {
+  flex-grow: 1;
+}
+
+.achievement-info h5 {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  color: #f7fafc;
+}
+
+.achievement-info p {
+  margin: 0;
+  font-size: 13px;
+  color: #a0aec0;
+  line-height: 1.4;
+}
+
+.achievement-status {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background-color: #2d3748;
+  color: #a0aec0;
+  white-space: nowrap;
+}
+
+.achievement-card.unlocked .achievement-status {
+  background-color: #1d4044;
+  color: #4fd1c5;
+}
+
+@media (max-width: 992px) {
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
 }
